@@ -6,7 +6,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Moon, Sun, Wallet, Menu, X, Zap, Sparkles, BookOpen, Users, Rocket, Compass } from 'lucide-react';
+import { Moon, Sun, Wallet, Menu, X, Zap, Sparkles, BookOpen, Users, Compass } from 'lucide-react';
 import { useThemeStore } from '@/stores/themeStore';
 import { useWalletStore } from '@/stores/walletStore';
 import { truncateAddress } from '@/utils/helpers';

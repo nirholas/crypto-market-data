@@ -123,7 +123,7 @@ interface AccessibilityStore {
   applyProfile: (profile: 'vision' | 'motor' | 'cognitive' | 'deaf' | 'blind') => void;
   exportSettings: () => string;
   importSettings: (json: string) => boolean;
-  speak: (text: string, priority?: 'polite' | 'assertive') => void;
+  speak: (text: string) => void;
   stopSpeaking: () => void;
   applyAccessibilityCSS: () => void;
 }
@@ -233,7 +233,7 @@ export const useAccessibilityStore = create<AccessibilityStore>()(
         }
       },
       
-      speak: (text, priority = 'polite') => {
+      speak: (text) => {
         const { settings } = get();
         if (!settings.textToSpeech && !settings.autoReadAloud) return;
         

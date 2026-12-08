@@ -7,5 +7,5 @@ export interface WalletState {
   chainId: number | null;
   balance: string | null;
   isConnected: boolean;
-  provider: any;
+  provider: EthereumProvider | null;
 }

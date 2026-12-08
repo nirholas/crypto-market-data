@@ -171,7 +171,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   const { name, arguments: args } = request.params;
 
   try {
-    let result: any;
+    let result: unknown;
 
     switch (name) {
       case "get_crypto_price":
@@ -192,20 +192,22 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       case "search_coins":
         result = await searchCoins(args?.query as string);
         break;
-      case "get_defi_protocols":
+      case "get_defi_protocols": {
         const protocols = await getProtocols();
         result = protocols.slice(0, 50); // Top 50 by TVL
         break;
+      }
       case "get_protocol_tvl":
         result = await getProtocolTVL(args?.protocol as string);
         break;
       case "get_chains_tvl":
         result = await getChainsTVL();
         break;
-      case "get_defi_yields":
+      case "get_defi_yields": {
         const yields = await getYields();
         result = yields.data?.slice(0, 50) || yields.slice?.(0, 50) || yields;
         break;
+      }
       case "get_stablecoins":
         result = await getStablecoins();
         break;
@@ -216,9 +218,10 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     return {
       content: [{ type: "text", text: JSON.stringify(result, null, 2) }]
     };
-  } catch (error: any) {
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
     return {
-      content: [{ type: "text", text: `Error: ${error.message}` }],
+      content: [{ type: "text", text: `Error: ${message}` }],
       isError: true
     };
   }

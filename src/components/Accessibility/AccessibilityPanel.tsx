@@ -11,36 +11,30 @@ import {
   Eye,
   EyeOff,
   Volume2,
-  VolumeX,
   Hand,
   Brain,
-  Moon,
-  Sun,
   Type,
   Palette,
   MousePointer2,
   Keyboard,
-  Zap,
   Settings,
   Download,
   Upload,
   RotateCcw,
-  ChevronDown,
-  ChevronUp,
   Play,
-  Pause,
   HelpCircle,
   Sparkles,
   X,
   Check,
   Ear,
-  Focus,
   Glasses,
   Move,
   Timer,
   MessageSquare
 } from 'lucide-react';
-import { useAccessibilityStore, AccessibilitySettings } from '@/stores/accessibilityStore';
+import { useAccessibilityStore } from '@/stores/accessibilityStore';
+
+type TabId = 'profiles' | 'vision' | 'audio' | 'motor' | 'cognitive' | 'advanced';
 
 interface AccessibilityPanelProps {
   isOpen: boolean;
@@ -49,8 +43,7 @@ interface AccessibilityPanelProps {
 
 export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPanelProps) {
   const { settings, updateSetting, resetSettings, applyProfile, exportSettings, importSettings, speak } = useAccessibilityStore();
-  const [activeTab, setActiveTab] = useState<'profiles' | 'vision' | 'audio' | 'motor' | 'cognitive' | 'advanced'>('profiles');
-  const [expandedSection, setExpandedSection] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<TabId>('profiles');
   const panelRef = useRef<HTMLDivElement>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
 
@@ -75,7 +68,7 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
 
   if (!isOpen) return null;
 
-  const tabs = [
+  const tabs: { id: TabId; label: string; icon: typeof Eye }[] = [
     { id: 'profiles', label: 'Quick Profiles', icon: Sparkles },
     { id: 'vision', label: 'Vision', icon: Eye },
     { id: 'audio', label: 'Audio & Speech', icon: Volume2 },
@@ -157,7 +150,7 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
               aria-selected={activeTab === tab.id}
               aria-controls={`panel-${tab.id}`}
               onClick={() => {
-                setActiveTab(tab.id as any);
+                setActiveTab(tab.id);
                 speak(tab.label);
               }}
               className={`flex items-center gap-2 px-4 py-3 text-sm font-medium whitespace-nowrap border-b-2 transition-colors ${
@@ -259,7 +252,7 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
                     { value: 'x-large', label: 'Extra Large (20px)' },
                     { value: 'xx-large', label: 'Huge (24px)' },
                   ]}
-                  onChange={(v) => updateSetting('fontSize', v as any)}
+                  onChange={(v) => updateSetting('fontSize', v)}
                 />
                 <SelectSetting
                   label="Font Family"
@@ -270,7 +263,7 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
                     { value: 'monospace', label: 'Monospace' },
                     { value: 'sans-serif', label: 'Simple Sans-Serif' },
                   ]}
-                  onChange={(v) => updateSetting('fontFamily', v as any)}
+                  onChange={(v) => updateSetting('fontFamily', v)}
                 />
                 <SelectSetting
                   label="Line Height"
@@ -280,7 +273,7 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
                     { value: 'relaxed', label: 'Relaxed (1.75x)' },
                     { value: 'loose', label: 'Loose (2x)' },
                   ]}
-                  onChange={(v) => updateSetting('lineHeight', v as any)}
+                  onChange={(v) => updateSetting('lineHeight', v)}
                 />
                 <SelectSetting
                   label="Letter Spacing"
@@ -290,7 +283,7 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
                     { value: 'wide', label: 'Wide' },
                     { value: 'wider', label: 'Extra Wide' },
                   ]}
-                  onChange={(v) => updateSetting('letterSpacing', v as any)}
+                  onChange={(v) => updateSetting('letterSpacing', v)}
                 />
               </SettingGroup>
 
@@ -309,7 +302,7 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
                     { value: 'more', label: 'Enhanced' },
                     { value: 'maximum', label: 'Maximum' },
                   ]}
-                  onChange={(v) => updateSetting('contrastLevel', v as any)}
+                  onChange={(v) => updateSetting('contrastLevel', v)}
                   disabled={!settings.highContrast}
                 />
                 <SelectSetting
@@ -322,7 +315,7 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
                     { value: 'tritanopia', label: 'Tritanopia (Blue-Blind)' },
                     { value: 'achromatopsia', label: 'Achromatopsia (Grayscale)' },
                   ]}
-                  onChange={(v) => updateSetting('colorBlindMode', v as any)}
+                  onChange={(v) => updateSetting('colorBlindMode', v)}
                 />
                 <ToggleSetting
                   label="Reduce Transparency"
@@ -341,7 +334,7 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
                     { value: 'large', label: 'Large' },
                     { value: 'x-large', label: 'Extra Large' },
                   ]}
-                  onChange={(v) => updateSetting('cursorSize', v as any)}
+                  onChange={(v) => updateSetting('cursorSize', v)}
                 />
                 <SelectSetting
                   label="Focus Indicator"
@@ -351,7 +344,7 @@ export default function AccessibilityPanel({ isOpen, onClose }: AccessibilityPan
                     { value: 'enhanced', label: 'Enhanced (Thicker outline)' },
                     { value: 'maximum', label: 'Maximum (High contrast box)' },
                   ]}
-                  onChange={(v) => updateSetting('focusIndicator', v as any)}
+                  onChange={(v) => updateSetting('focusIndicator', v)}
                 />
               </SettingGroup>
 
@@ -738,11 +731,11 @@ function ToggleSetting({ label, description, checked, onChange, disabled }: {
   );
 }
 
-function SelectSetting({ label, value, options, onChange, disabled }: {
+function SelectSetting<T extends string>({ label, value, options, onChange, disabled }: {
   label: string;
-  value: string;
-  options: { value: string; label: string }[];
-  onChange: (value: string) => void;
+  value: T;
+  options: { value: T; label: string }[];
+  onChange: (value: T) => void;
   disabled?: boolean;
 }) {
   return (
@@ -750,7 +743,7 @@ function SelectSetting({ label, value, options, onChange, disabled }: {
       <label className="font-medium text-gray-900 dark:text-white">{label}</label>
       <select
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(e) => onChange(e.target.value as T)}
         disabled={disabled}
         className="px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-transparent"
       >

@@ -56,7 +56,7 @@ function PriceChange({ value }: { value: number | null | undefined }) {
 // SPARKLINE COMPONENT
 // ============================================================
 
-function Sparkline({ data, color = '#22c55e' }: { data?: number[]; color?: string }) {
+function Sparkline({ data }: { data?: number[] }) {
   if (!data || data.length < 2) return null;
   
   const min = Math.min(...data);

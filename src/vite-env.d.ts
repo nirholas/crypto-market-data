@@ -28,9 +28,9 @@ interface ImportMeta {
 // Ethereum provider types
 interface EthereumProvider {
   isMetaMask?: boolean;
-  request: (args: { method: string; params?: any[] }) => Promise<any>;
-  on: (event: string, handler: (...args: any[]) => void) => void;
-  removeListener: (event: string, handler: (...args: any[]) => void) => void;
+  request: <T = unknown>(args: { method: string; params?: unknown[] }) => Promise<T>;
+  on: (event: string, handler: (...args: never[]) => void) => void;
+  removeListener: (event: string, handler: (...args: never[]) => void) => void;
   selectedAddress?: string | null;
   chainId?: string;
 }

@@ -4,13 +4,7 @@
  * 💫 Everyone deserves access to technology 🌍
  */
 
-import { useEffect, useState, createContext, useContext, ReactNode, useCallback } from 'react';
-
-interface Announcement {
-  message: string;
-  priority: 'polite' | 'assertive';
-  id: number;
-}
+import { useState, createContext, useContext, ReactNode, useCallback } from 'react';
 
 interface LiveAnnouncerContextType {
   announce: (message: string, priority?: 'polite' | 'assertive') => void;

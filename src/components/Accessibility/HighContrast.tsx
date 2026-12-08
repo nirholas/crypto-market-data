@@ -4,7 +4,7 @@
  * 💫 Visibility for all 👁️
  */
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, ReactNode, ElementType } from 'react';
 
 type ContrastMode = 'normal' | 'more' | 'less' | 'custom';
 
@@ -155,8 +155,8 @@ export function ContrastText({
     isHighContrast ? high : normal,
   ].filter(Boolean).join(' ');
 
-  // @ts-ignore - dynamic component
-  return <Component className={classes}>{children}</Component>;
+  const Tag: ElementType = Component;
+  return <Tag className={classes}>{children}</Tag>;
 }
 
 /**
