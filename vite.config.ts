@@ -3,7 +3,7 @@
  * https://github.com/nirholas/crypto-market-data
  */
 
-import { defineConfig } from 'vite'
+import { configDefaults, defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 
@@ -23,5 +23,9 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
+  },
+  test: {
+    // mcp-server/ is a separate npm package with its own node:test suite (npm test there).
+    exclude: [...configDefaults.exclude, 'mcp-server/**'],
   },
 })

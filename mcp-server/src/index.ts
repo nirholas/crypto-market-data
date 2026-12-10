@@ -5,9 +5,13 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
+import { createRequire } from "node:module";
+
+const pkg = createRequire(import.meta.url)("../package.json") as { version: string };
 
 const COINGECKO_API = "https://api.coingecko.com/api/v3";
 const DEFILLAMA_API = "https://api.llama.fi";
+const DEFILLAMA_YIELDS_API = "https://yields.llama.fi";
 
 // Helper to fetch JSON
 async function fetchJSON(url: string) {
@@ -55,7 +59,7 @@ async function getChainsTVL() {
 }
 
 async function getYields() {
-  return fetchJSON(`${DEFILLAMA_API}/pools`);
+  return fetchJSON(`${DEFILLAMA_YIELDS_API}/pools`);
 }
 
 async function getStablecoins() {
@@ -64,7 +68,7 @@ async function getStablecoins() {
 
 // Create MCP server
 const server = new Server(
-  { name: "crypto-market-data-mcp", version: "1.0.0" },
+  { name: "crypto-market-data-mcp", version: pkg.version },
   { capabilities: { tools: {} } }
 );
 
@@ -134,7 +138,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "get_defi_protocols",
-      description: "Get list of DeFi protocols with TVL from DeFiLlama",
+      description: "Get the top 50 DeFi protocols by TVL from DeFiLlama (centralized exchanges excluded)",
       inputSchema: { type: "object", properties: {} }
     },
     {
@@ -155,7 +159,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "get_defi_yields",
-      description: "Get DeFi yield farming opportunities from DeFiLlama",
+      description: "Get the top 50 DeFi yield pools by TVL from DeFiLlama, with APY",
       inputSchema: { type: "object", properties: {} }
     },
     {
@@ -193,8 +197,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         result = await searchCoins(args?.query as string);
         break;
       case "get_defi_protocols": {
-        const protocols = await getProtocols();
-        result = protocols.slice(0, 50); // Top 50 by TVL
+        // DeFiLlama returns protocols sorted by TVL and includes centralized exchanges; keep DeFi only.
+        const protocols: { category?: string }[] = await getProtocols();
+        result = protocols.filter((p) => p.category !== "CEX").slice(0, 50);
         break;
       }
       case "get_protocol_tvl":
@@ -204,8 +209,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         result = await getChainsTVL();
         break;
       case "get_defi_yields": {
-        const yields = await getYields();
-        result = yields.data?.slice(0, 50) || yields.slice?.(0, 50) || yields;
+        const yields: { data: unknown[] } = await getYields();
+        result = yields.data.slice(0, 50);
         break;
       }
       case "get_stablecoins":
