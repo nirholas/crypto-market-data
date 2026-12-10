@@ -56,12 +56,48 @@ curl -sI https://crypto-market-data.modelcontextprotocol.name/ | head -1   # HTT
 
 This repo also bundles a [Model Context Protocol](https://modelcontextprotocol.io) server in [`mcp-server/`](mcp-server/) that exposes the same CoinGecko and DeFiLlama data to AI assistants (Claude Desktop, Cursor, and other MCP clients): live prices, OHLCV candles, trending coins, coin search, DeFi protocol/chain TVL, yields, and stablecoin supplies.
 
-See [`mcp-server/README.md`](mcp-server/README.md) for the full tool list, build instructions, and client configuration.
+It is published on npm as [`@nirholas/crypto-market-data-mcp`](https://www.npmjs.com/package/@nirholas/crypto-market-data-mcp) and listed in the MCP Registry as `io.github.nirholas/crypto-market-data`. Add it to Claude Code with:
+
+```bash
+claude mcp add crypto-market-data -- npx -y @nirholas/crypto-market-data-mcp
+```
+
+See [`mcp-server/README.md`](mcp-server/README.md) for the full tool list (11 tools), other clients, and building from source.
 
 ## Data Sources
 
 - [CoinGecko](https://www.coingecko.com) - Cryptocurrency prices and market data
 - [DeFiLlama](https://defillama.com) - DeFi protocol TVL and yield data
+
+## FAQ
+
+### What is Crypto Market Data?
+
+A React and Vite dashboard of live crypto prices, DeFi protocol TVL, yields and chain TVL, plus an MCP server (`@nirholas/crypto-market-data-mcp`) that gives AI assistants the same data.
+
+### Do I need an API key?
+
+No. The dashboard and the MCP server call the free public CoinGecko and DeFiLlama endpoints. Those endpoints are rate limited, so heavy use can return HTTP 429, which the MCP server reports as a tool error.
+
+### Which tools does the MCP server provide?
+
+Eleven: `get_crypto_price`, `get_top_coins`, `get_coin_details`, `get_ohlcv`, `get_trending`, `search_coins`, `get_defi_protocols`, `get_protocol_tvl`, `get_chains_tvl`, `get_defi_yields` and `get_stablecoins`.
+
+### Which MCP clients does it work with?
+
+Any client that launches stdio servers, including Claude Code, Claude Desktop and Cursor. The command is `npx -y @nirholas/crypto-market-data-mcp`.
+
+### What Node.js version is required?
+
+Node.js 18 or newer for the MCP server, which uses the built-in `fetch`.
+
+### Where is the dashboard deployed?
+
+On Cloudflare Pages at https://crypto-market-data.modelcontextprotocol.name/. The Deploy section above has the `wrangler` command.
+
+### Is it open source?
+
+The source is public, but the license is all rights reserved. See [LICENSE](LICENSE).
 
 ## License
 

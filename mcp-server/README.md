@@ -1,8 +1,14 @@
-# crypto-market-data-mcp
+# Crypto Market Data MCP server
 
-A [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that gives AI assistants live cryptocurrency and DeFi market data from the public [CoinGecko](https://www.coingecko.com) and [DeFiLlama](https://defillama.com) APIs. No API keys required.
+[![npm](https://img.shields.io/npm/v/@nirholas/crypto-market-data-mcp?style=flat&logo=npm)](https://www.npmjs.com/package/@nirholas/crypto-market-data-mcp)
 
-It runs over stdio and works with any MCP client: Claude Desktop, Claude Code, Cursor, and others. It is the companion to the [Crypto Market Data dashboard](https://crypto-market-data.modelcontextprotocol.name/) in the parent repo.
+`@nirholas/crypto-market-data-mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that gives AI assistants live cryptocurrency and DeFi market data from the public [CoinGecko](https://www.coingecko.com) and [DeFiLlama](https://defillama.com) APIs: prices, OHLC candles, trending coins, coin search, protocol and chain TVL, yield pools and stablecoins. No API keys required.
+
+```bash
+npx -y @nirholas/crypto-market-data-mcp
+```
+
+It runs over stdio and works with any MCP client: Claude Desktop, Claude Code, Cursor, and others. It is registered in the [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.nirholas/crypto-market-data`, and it is the companion to the [Crypto Market Data dashboard](https://crypto-market-data.modelcontextprotocol.name/) in the parent repo.
 
 ## Tools
 
@@ -14,59 +20,51 @@ It runs over stdio and works with any MCP client: Claude Desktop, Claude Code, C
 | `get_ohlcv` | `id` (required), `days` (default 7; 1, 7, 14, 30, 90, 180, or 365) | OHLC candlestick data in USD |
 | `get_trending` | none | Trending coins on CoinGecko |
 | `search_coins` | `query` (required) | Search coins by name or symbol |
-| `get_defi_protocols` | none | Top 50 DeFi protocols by TVL from DeFiLlama |
+| `get_defi_protocols` | none | Top 50 DeFi protocols by TVL from DeFiLlama (centralized exchanges excluded) |
 | `get_protocol_tvl` | `protocol` (required) | TVL history and details for one protocol (slug like `aave` or `uniswap`) |
 | `get_chains_tvl` | none | TVL for all blockchain networks |
-| `get_defi_yields` | none | Top 50 DeFi yield farming pools from DeFiLlama |
+| `get_defi_yields` | none | Top 50 DeFi yield pools by TVL from DeFiLlama, with APY |
 | `get_stablecoins` | none | Stablecoin market data and circulating supplies |
 
 All results are returned as pretty-printed JSON text content.
 
-## Install and build
+## MCP client configuration
 
-The package is not published to npm; install it from this repo:
+Claude Code:
+
+```bash
+claude mcp add crypto-market-data -- npx -y @nirholas/crypto-market-data-mcp
+```
+
+Claude Desktop (`claude_desktop_config.json`), Cursor (`.cursor/mcp.json`) and other clients that take an `mcpServers` map:
+
+```json
+{
+  "mcpServers": {
+    "crypto-market-data": {
+      "command": "npx",
+      "args": ["-y", "@nirholas/crypto-market-data-mcp"]
+    }
+  }
+}
+```
+
+Requires Node.js 18+ (uses the built-in `fetch`). The package also installs a `crypto-market-data-mcp` command (`npm install -g @nirholas/crypto-market-data-mcp`). It prints `Crypto Market Data MCP server running on stdio` to stderr when ready.
+
+Then ask your assistant things like "what's the current price of bitcoin and solana?" or "show me the top DeFi protocols by TVL".
+
+## Build from source
 
 ```bash
 git clone https://github.com/nirholas/crypto-market-data.git
 cd crypto-market-data/mcp-server
 npm install
 npm run build   # compiles src/index.ts to dist/index.js
+npm test        # builds, then runs the server over stdio against the live APIs
+npm run dev     # runs tsx src/index.ts without a build step
 ```
 
-Requires Node.js 18+ (uses the built-in `fetch`).
-
-## Run
-
-```bash
-npm start          # runs node dist/index.js
-# or, during development, without a build step:
-npm run dev        # runs tsx src/index.ts
-```
-
-The server speaks MCP over stdio; it prints `Crypto Market Data MCP server running on stdio` to stderr when ready. The `crypto-market-data-mcp` bin points at `dist/index.js`, so `npm link` (or `npm install -g .`) after building also puts a `crypto-market-data-mcp` command on your PATH.
-
-## MCP client configuration
-
-Add the server to your client's MCP config, for example in Claude Desktop's `claude_desktop_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "crypto-market-data": {
-      "command": "node",
-      "args": ["/absolute/path/to/crypto-market-data/mcp-server/dist/index.js"]
-    }
-  }
-}
-```
-
-With Claude Code:
-
-```bash
-claude mcp add crypto-market-data -- node /absolute/path/to/crypto-market-data/mcp-server/dist/index.js
-```
-
-Then ask your assistant things like "what's the current price of bitcoin and solana?" or "show me the top DeFi protocols by TVL".
+Point a client at the build with `node /absolute/path/to/crypto-market-data/mcp-server/dist/index.js`.
 
 ## Notes
 
@@ -75,4 +73,4 @@ Then ask your assistant things like "what's the current price of bitcoin and sol
 
 ## License
 
-MIT
+All rights reserved. See [LICENSE](LICENSE).

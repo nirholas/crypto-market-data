@@ -1,18 +1,43 @@
 # crypto-market-data
 
-> Live cryptocurrency and DeFi market data. Simple, easy, straight to the point.  Market data from CoinGecko •  Originally built within Lyra Web3 Playground https://github.com/nirholas/lyra-web3-playground - 
+> Live crypto and DeFi market dashboard (React + Vite) and an MCP server, `@nirholas/crypto-market-data-mcp`, that gives AI assistants live prices, OHLC candles, trending coins, DeFi TVL, yields and stablecoin data from CoinGecko and DeFiLlama. No API keys.
 
-## Overview
+## MCP server
 
-crypto-market-data is an open-source project by nirholas. Live cryptocurrency and DeFi market data. Simple, easy, straight to the point.  Market data from CoinGecko •  Originally built within Lyra Web3 Playground https://github.com/nirholas/lyra-web3-playground - 
+- npm: `@nirholas/crypto-market-data-mcp` (the unscoped name `crypto-market-data-mcp` belongs to an unrelated publisher)
+- MCP Registry: `io.github.nirholas/crypto-market-data`
+- Transport: stdio. Requires Node.js 18+.
+- Run: `npx -y @nirholas/crypto-market-data-mcp`
+- Claude Code: `claude mcp add crypto-market-data -- npx -y @nirholas/crypto-market-data-mcp`
+- Other clients: `{"mcpServers": {"crypto-market-data": {"command": "npx", "args": ["-y", "@nirholas/crypto-market-data-mcp"]}}}`
+
+### Tools
+
+| Tool | Arguments | Description |
+|------|-----------|-------------|
+| `get_crypto_price` | `ids` (required), `currencies` (default `usd`) | Current price, 24h change, and market cap for one or more coins (comma-separated CoinGecko IDs like `bitcoin,ethereum`) |
+| `get_top_coins` | `limit` (default 20, max 100) | Top cryptocurrencies by market cap |
+| `get_coin_details` | `id` (required) | Detailed information about a specific coin (e.g. `bitcoin`) |
+| `get_ohlcv` | `id` (required), `days` (default 7; 1, 7, 14, 30, 90, 180, or 365) | OHLC candlestick data in USD |
+| `get_trending` | none | Trending coins on CoinGecko |
+| `search_coins` | `query` (required) | Search coins by name or symbol |
+| `get_defi_protocols` | none | Top 50 DeFi protocols by TVL from DeFiLlama (centralized exchanges excluded) |
+| `get_protocol_tvl` | `protocol` (required) | TVL history and details for one protocol (slug like `aave` or `uniswap`) |
+| `get_chains_tvl` | none | TVL for all blockchain networks |
+| `get_defi_yields` | none | Top 50 DeFi yield pools by TVL from DeFiLlama, with APY |
+| `get_stablecoins` | none | Stablecoin market data and circulating supplies |
+
+All results are returned as pretty-printed JSON text content.
+
+CoinGecko ids are not tickers: resolve a symbol with `search_coins` first. The public APIs are rate limited; HTTP 429 comes back as a tool error.
+
+## Dashboard
+
+React 18, Vite and Tailwind. Live at https://crypto-market-data.modelcontextprotocol.name/ (Cloudflare Pages). Pages: top coins with 7-day sparklines, DeFi protocol TVL, yields, chain TVL. `npm install && npm run dev` serves it on port 3000.
 
 ## Repository
 
 - URL: https://github.com/nirholas/crypto-market-data
 - Language: TypeScript
-- License: MIT
+- License: all rights reserved (see LICENSE)
 - Author: nirholas
-
-## Contributing
-
-Contributions are welcome. See CONTRIBUTING.md for guidelines.

@@ -1,9 +1,18 @@
 # crypto-market-data
 
-> Live cryptocurrency and DeFi market data. Simple, easy, straight to the point.  Market data from CoinGecko •  Originally built within Lyra Web3 Playground https://github.com/nirholas/lyra-web3-playground - 
+> Live crypto and DeFi market dashboard (React + Vite) and an MCP server, `@nirholas/crypto-market-data-mcp`, that gives AI assistants live prices, OHLC candles, trending coins, DeFi TVL, yields and stablecoin data from CoinGecko and DeFiLlama. No API keys.
+
+Run the MCP server with `npx -y @nirholas/crypto-market-data-mcp` (stdio, Node.js 18+). Claude Code: `claude mcp add crypto-market-data -- npx -y @nirholas/crypto-market-data-mcp`. MCP Registry name: `io.github.nirholas/crypto-market-data`.
+
+## Docs
+
+- [README](https://github.com/nirholas/crypto-market-data#readme): dashboard, deploy, MCP server, FAQ
+- [MCP server README](https://github.com/nirholas/crypto-market-data/blob/main/mcp-server/README.md): the 11 tools, client configuration, build from source
+- [AGENTS.md](https://github.com/nirholas/crypto-market-data/blob/main/AGENTS.md): commands and layout for coding agents
+- [Full documentation](https://raw.githubusercontent.com/nirholas/crypto-market-data/main/llms-full.txt)
 
 ## Links
 
+- Live dashboard: https://crypto-market-data.modelcontextprotocol.name/
+- npm: https://www.npmjs.com/package/@nirholas/crypto-market-data-mcp
 - Repository: https://github.com/nirholas/crypto-market-data
-- Author: https://github.com/nirholas
-- Full documentation: https://raw.githubusercontent.com/nirholas/crypto-market-data/main/llms-full.txt

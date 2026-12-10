@@ -1,22 +1,52 @@
-# crypto-market-data Development Guidelines
+# AGENTS.md: crypto-market-data
 
-> Live cryptocurrency and DeFi market data. Simple, easy, straight to the point.  Market data from CoinGecko •  Originally built within Lyra Web3 Playground https://github.com/nirholas/lyra-web3-playground - 
+This repo holds two things:
 
-## Project Overview
+1. A React 18 + Vite + Tailwind dashboard of live crypto prices, DeFi protocol TVL, yields and chain TVL (repo root, deployed to Cloudflare Pages at https://crypto-market-data.modelcontextprotocol.name/).
+2. A stdio MCP server in `mcp-server/`, published on npm as `@nirholas/crypto-market-data-mcp` and registered in the MCP Registry as `io.github.nirholas/crypto-market-data`.
 
-crypto-market-data is built with TypeScript. See the README for full documentation.
+Both read the free public CoinGecko (`api.coingecko.com/api/v3`) and DeFiLlama (`api.llama.fi`, `yields.llama.fi`, `stablecoins.llama.fi`) APIs. No API keys.
 
-### Terminal Management
+## Commands
 
-- **Always use background terminals** (`isBackground: true`) for every command so a terminal ID is returned
-- **Always kill the terminal** after the command completes, whether it succeeds or fails — never leave terminals open
-- Do not reuse foreground shell sessions — stale sessions block future terminal operations in Codespaces
-- In GitHub Codespaces, agent-spawned terminals may be hidden — they still work. Do not assume a terminal is broken if you cannot see it
-- If a terminal appears unresponsive, kill it and create a new one rather than retrying in the same terminal
+Dashboard (repo root):
 
-## Contributing
+| Command | What it does |
+|---|---|
+| `npm install` | Install dependencies |
+| `npm run dev` | Vite dev server on port 3000 |
+| `npm run build` | `tsc` type check, then `vite build` to `dist/` |
+| `npm run lint` | ESLint, fails above 20 warnings |
+| `npx vitest run` | Unit tests in `src/**/*.test.ts` (`npm test` runs vitest in watch mode) |
 
-- Follow the existing code style
-- Test changes before submitting PRs
-- Update documentation when adding features
-- See [CONTRIBUTING.md](CONTRIBUTING.md) for full guidelines
+MCP server (`cd mcp-server`, its own `package.json` and lockfile):
+
+| Command | What it does |
+|---|---|
+| `npm install` | Install dependencies |
+| `npm run build` | `tsc` from `src/index.ts` to `dist/index.js` |
+| `npm test` | Builds, then runs `test/server.test.mjs` with `node --test`: starts `dist/index.js` over stdio and calls the live APIs |
+| `npm run dev` | Runs `src/index.ts` with tsx |
+
+The root vitest config excludes `mcp-server/**`; run each package's tests from its own directory.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `src/pages/MarketsPage.tsx` | The dashboard page |
+| `src/services/marketData.ts`, `src/hooks/useMarketData.ts` | CoinGecko and DeFiLlama fetches for the dashboard |
+| `src/stores/` | Zustand stores (theme, accessibility, i18n, auth, wallet) |
+| `src/components/` | Nav, footer, modals, accessibility helpers |
+| `src/utils/` | Helpers and chain configs, with their unit tests |
+| `mcp-server/src/index.ts` | The whole MCP server: 11 tools in one file |
+| `mcp-server/test/server.test.mjs` | Stdio integration tests for the MCP server |
+| `server.json` | MCP Registry entry; its `version` and npm `identifier` must match `mcp-server/package.json` (a test checks this) |
+| `plugins/crypto-market-data/skills/market-data-mcp/SKILL.md` | Agent skill describing how to use the MCP server |
+| `public/` | Static assets copied into the Pages build (`_headers`, `robots.txt`, `manifest.json`, `icon.svg`) |
+
+## Rules
+
+- Real API calls only. Do not add mock data or sample arrays.
+- Releasing the MCP server: bump `mcp-server/package.json` and both versions in `server.json` together, run `npm test` in `mcp-server/`, then publish to npm before publishing `server.json` to the MCP Registry (the registry checks the published package's `mcpName`).
+- License is all rights reserved (see `LICENSE`); keep package metadata at `SEE LICENSE IN LICENSE`.
