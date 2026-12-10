@@ -3,27 +3,89 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.json" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Crypto Market Data - Live cryptocurrency and DeFi market dashboard with data from CoinGecko and DeFiLlama." />
-    <meta name="keywords" content="crypto, cryptocurrency, bitcoin, ethereum, defi, market data, prices, coingecko, defillama" />
+    <title>Crypto Market Data: live crypto prices, DeFi TVL and yields dashboard</title>
+    <meta name="description" content="Crypto Market Data is a free live dashboard of cryptocurrency prices, DeFi protocol TVL, yield pools and chain TVL, built on the public CoinGecko and DeFiLlama APIs." />
+    <link rel="canonical" href="https://crypto-market-data.modelcontextprotocol.name/" />
     <meta name="theme-color" content="#6366f1" />
     <meta name="author" content="nirholas" />
-    
-    <!-- Open Graph / Facebook -->
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Crypto Market Data" />
     <meta property="og:url" content="https://crypto-market-data.modelcontextprotocol.name/" />
-    <meta property="og:title" content="Crypto Market Data" />
-    <meta property="og:description" content="Live cryptocurrency and DeFi market dashboard." />
-    
+    <meta property="og:title" content="Crypto Market Data: live crypto prices, DeFi TVL and yields" />
+    <meta property="og:description" content="A free live dashboard of cryptocurrency prices, DeFi protocol TVL, yield pools and chain TVL from CoinGecko and DeFiLlama." />
+    <meta property="og:image" content="https://crypto-market-data.modelcontextprotocol.name/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Crypto Market Data: live crypto prices, DeFi TVL, yields and chains" />
+
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Crypto Market Data" />
-    <meta name="twitter:description" content="Live cryptocurrency and DeFi market dashboard." />
-    
-    <title>Crypto Market Data</title>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@nichxbt" />
+    <meta name="twitter:title" content="Crypto Market Data: live crypto prices, DeFi TVL and yields" />
+    <meta name="twitter:description" content="A free live dashboard of cryptocurrency prices, DeFi protocol TVL, yield pools and chain TVL from CoinGecko and DeFiLlama." />
+    <meta name="twitter:image" content="https://crypto-market-data.modelcontextprotocol.name/og-image.png" />
+    <meta name="twitter:image:alt" content="Crypto Market Data: live crypto prices, DeFi TVL, yields and chains" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://crypto-market-data.modelcontextprotocol.name/#website",
+          "url": "https://crypto-market-data.modelcontextprotocol.name/",
+          "name": "Crypto Market Data",
+          "description": "A live dashboard of cryptocurrency prices, DeFi protocol TVL, yield pools and chain TVL.",
+          "inLanguage": "en"
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://crypto-market-data.modelcontextprotocol.name/#app",
+          "name": "Crypto Market Data",
+          "url": "https://crypto-market-data.modelcontextprotocol.name/",
+          "description": "A live dashboard of cryptocurrency prices with 7-day sparklines, DeFi protocol TVL rankings, DeFi yield pools and blockchain TVL, using data from CoinGecko and DeFiLlama.",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Any (web browser)",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "author": { "@type": "Person", "name": "nirholas", "url": "https://github.com/nirholas" },
+          "isPartOf": { "@id": "https://crypto-market-data.modelcontextprotocol.name/#website" }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "crypto-market-data",
+          "description": "Source code of the Crypto Market Data dashboard and its companion Model Context Protocol server.",
+          "codeRepository": "https://github.com/nirholas/crypto-market-data",
+          "programmingLanguage": "TypeScript",
+          "author": { "@type": "Person", "name": "nirholas", "url": "https://github.com/nirholas" }
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Pre-rendered summary for crawlers that do not run JavaScript. React replaces it on load. -->
+      <main style="max-width:48rem;margin:0 auto;padding:2rem 1rem;min-height:100vh;box-sizing:border-box;background:#111827;color:#e5e7eb;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6">
+        <h1 style="font-size:1.875rem;margin:0 0 .5rem;color:#fff">Crypto Market Data</h1>
+        <p>Crypto Market Data is a free live dashboard that shows cryptocurrency prices, DeFi protocol TVL, DeFi yield pools and blockchain TVL, using data from the public CoinGecko and DeFiLlama APIs.</p>
+        <h2 style="font-size:1.25rem;margin:1.5rem 0 .5rem;color:#fff">What the dashboard shows</h2>
+        <ul>
+          <li>Cryptocurrencies: top coins by market cap with price, 24h change, market cap, 24h volume and a 7-day sparkline (CoinGecko).</li>
+          <li>DeFi Protocols: protocol TVL rankings with category and 1-day and 7-day change (DeFiLlama).</li>
+          <li>Yields: DeFi yield farming pools, with a stablecoin-only filter (DeFiLlama).</li>
+          <li>Chains: total value locked per blockchain (DeFiLlama).</li>
+        </ul>
+        <h2 style="font-size:1.25rem;margin:1.5rem 0 .5rem;color:#fff">For AI assistants</h2>
+        <p>The same data is available to Claude, Cursor and other Model Context Protocol clients through the <a href="https://github.com/nirholas/crypto-market-data/tree/main/mcp-server#readme" style="color:#a5b4fc">companion MCP server</a>. See <a href="/llms.txt" style="color:#a5b4fc">llms.txt</a> for a machine-readable summary.</p>
+        <p>Source code: <a href="https://github.com/nirholas/crypto-market-data" style="color:#a5b4fc">github.com/nirholas/crypto-market-data</a>. Data from <a href="https://www.coingecko.com" style="color:#a5b4fc">CoinGecko</a> and <a href="https://defillama.com" style="color:#a5b4fc">DeFiLlama</a>.</p>
+      </main>
+    </div>
     <script type="module" src="src/main.tsx"></script>
   </body>
 </html>

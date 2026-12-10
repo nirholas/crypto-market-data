@@ -33,7 +33,34 @@ CoinGecko ids are not tickers: resolve a symbol with `search_coins` first. The p
 
 ## Dashboard
 
-React 18, Vite and Tailwind. Live at https://crypto-market-data.modelcontextprotocol.name/ (Cloudflare Pages). Pages: top coins with 7-day sparklines, DeFi protocol TVL, yields, chain TVL. `npm install && npm run dev` serves it on port 3000.
+A static single-page app (React 18, Vite, TypeScript, Tailwind CSS) deployed to Cloudflare Pages at https://crypto-market-data.modelcontextprotocol.name/. The browser calls the public CoinGecko and DeFiLlama APIs directly and caches responses in memory (1 minute for CoinGecko, 5 minutes for DeFiLlama). No backend, no account, no API key.
+
+Four tabs:
+
+- Cryptocurrencies: top coins by market cap with price, 24h change, market cap, 24h volume and a 7-day sparkline (CoinGecko), plus a global market stats bar.
+- DeFi Protocols: protocol TVL rankings with category and 1-day and 7-day change (DeFiLlama).
+- Yields: DeFi yield farming pools with a stablecoin-only filter (DeFiLlama).
+- Chains: total value locked per blockchain (DeFiLlama).
+
+Run it locally (Node.js 20.19 or newer):
+
+```bash
+git clone https://github.com/nirholas/crypto-market-data.git
+cd crypto-market-data
+npm install
+npm run dev      # Vite dev server on http://localhost:3000
+npm run build    # type-check, then static build into dist/
+```
+
+## FAQ
+
+Is it free? Yes. The dashboard and the MCP server need no account, no payment and no API key.
+
+Why does the dashboard say "Failed to load market data"? Usually the free CoinGecko endpoint answered HTTP 429 (rate limit). Wait a minute and reload.
+
+Is it open source? The source is public, but the license is all rights reserved (see LICENSE).
+
+Where do I report a security issue? https://github.com/nirholas/crypto-market-data/security/advisories/new
 
 ## Repository
 

@@ -1,10 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <defs>
     <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#6366f1"/>
-      <stop offset="100%" style="stop-color:#8b5cf6"/>
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
     </linearGradient>
   </defs>
   <circle cx="50" cy="50" r="45" fill="url(#grad)"/>
-  <text x="50" y="65" font-size="40" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-weight="bold">📊</text>
+  <rect x="26" y="52" width="9" height="20" rx="2" fill="#fff"/>
+  <rect x="39" y="42" width="9" height="30" rx="2" fill="#fff"/>
+  <rect x="52" y="48" width="9" height="24" rx="2" fill="#fff"/>
+  <rect x="65" y="32" width="9" height="40" rx="2" fill="#fff"/>
 </svg>

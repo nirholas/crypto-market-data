@@ -1,0 +1,25 @@
+# Crypto Market Data
+
+> Crypto Market Data is a free live dashboard of cryptocurrency prices, DeFi protocol TVL, yield pools and chain TVL, built on the public CoinGecko and DeFiLlama APIs. The repository also ships an MCP server, `@nirholas/crypto-market-data-mcp`, that gives AI assistants the same data. No API keys.
+
+Run the MCP server with `npx -y @nirholas/crypto-market-data-mcp` (stdio, Node.js 18+). Claude Code: `claude mcp add crypto-market-data -- npx -y @nirholas/crypto-market-data-mcp`. MCP Registry name: `io.github.nirholas/crypto-market-data`.
+
+## Dashboard
+
+- [Live dashboard](https://crypto-market-data.modelcontextprotocol.name/): cryptocurrencies (top coins by market cap with 7-day sparklines), DeFi protocols (TVL rankings), yields (DeFi pools with a stablecoin filter) and chains (TVL per blockchain)
+
+## MCP server
+
+- [MCP server README](https://github.com/nirholas/crypto-market-data/blob/main/mcp-server/README.md): the 11 tools, client configuration and build from source
+- [npm package](https://www.npmjs.com/package/@nirholas/crypto-market-data-mcp): `@nirholas/crypto-market-data-mcp`
+
+## Source and docs
+
+- [Repository](https://github.com/nirholas/crypto-market-data): source code, README with FAQ, license
+- [AGENTS.md](https://github.com/nirholas/crypto-market-data/blob/main/AGENTS.md): commands and layout for coding agents
+- [Getting started](https://github.com/nirholas/crypto-market-data/blob/main/docs/getting-started.md): install, dev server, build, lint and test commands
+
+## Optional
+
+- [Full context for LLMs](https://crypto-market-data.modelcontextprotocol.name/llms-full.txt): the same facts with the tool list and FAQ inline
+- [Security policy](https://github.com/nirholas/crypto-market-data/blob/main/SECURITY.md): how to report a vulnerability
