@@ -15,9 +15,9 @@ Dashboard (repo root):
 |---|---|
 | `npm install` | Install dependencies |
 | `npm run dev` | Vite dev server on port 3000 |
-| `npm run build` | `tsc` type check, then `vite build` to `dist/` |
+| `npm run build` | `tsc` type check, `vite build` to `dist/`, then `scripts/postbuild.mjs` writes `dist/markets/index.html` |
 | `npm run lint` | ESLint, fails above 20 warnings |
-| `npx vitest run` | Unit tests in `src/**/*.test.ts` (`npm test` runs vitest in watch mode) |
+| `npx vitest run` | Unit tests in `src/**/*.test.{ts,tsx}` (`npm test` runs vitest in watch mode) |
 
 MCP server (`cd mcp-server`, its own `package.json` and lockfile):
 
@@ -37,16 +37,19 @@ The root vitest config excludes `mcp-server/**`; run each package's tests from i
 | `src/pages/MarketsPage.tsx` | The dashboard page |
 | `src/services/marketData.ts`, `src/hooks/useMarketData.ts` | CoinGecko and DeFiLlama fetches for the dashboard |
 | `src/stores/` | Zustand stores (theme, accessibility, i18n, auth, wallet) |
-| `src/components/` | Nav, footer, modals, accessibility helpers |
+| `src/components/` | `Footer.tsx` is the only layout component `App.tsx` renders; NavBar, auth, wallet and consent components are not wired in |
 | `src/utils/` | Helpers and chain configs, with their unit tests |
 | `mcp-server/src/index.ts` | The whole MCP server: 11 tools in one file |
 | `mcp-server/test/server.test.mjs` | Stdio integration tests for the MCP server |
 | `server.json` | MCP Registry entry; its `version` and npm `identifier` must match `mcp-server/package.json` (a test checks this) |
 | `plugins/crypto-market-data/skills/market-data-mcp/SKILL.md` | Agent skill describing how to use the MCP server |
-| `public/` | Static assets copied into the Pages build (`_headers`, `robots.txt`, `manifest.json`, `icon.svg`) |
+| `public/` | Copied to the site root by the build: `_headers`, `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `404.html`, `og-image.png`, `manifest.json`, `icon.svg`, `.well-known/security.txt` |
+| `index.html` | Title, canonical, Open Graph, JSON-LD and a pre-rendered summary inside `#root` for crawlers that skip JavaScript (React replaces it on load) |
 
 ## Rules
 
 - Real API calls only. Do not add mock data or sample arrays.
 - Releasing the MCP server: bump `mcp-server/package.json` and both versions in `server.json` together, run `npm test` in `mcp-server/`, then publish to npm before publishing `server.json` to the MCP Registry (the registry checks the published package's `mcpName`).
+- Keep the facts in `README.md`, `public/llms.txt`, `public/llms-full.txt` and `index.html` consistent with the code (tabs, tool count, cache TTLs, license).
+- Deploys are Cloudflare Pages (`npx wrangler@4 pages deploy dist --project-name=crypto-market-data --branch=main`, needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`); do not run it without the owner's approval.
 - License is all rights reserved (see `LICENSE`); keep package metadata at `SEE LICENSE IN LICENSE`.

@@ -1,6 +1,6 @@
 # Contributing to crypto-market-data
 
-Thanks for your interest in contributing! Every contribution helps make this project better.
+Thanks for your interest in contributing.
 
 ## Ways to Contribute
 
@@ -12,11 +12,12 @@ Thanks for your interest in contributing! Every contribution helps make this pro
 
 ## Pull Request Process
 
-1. Fork the repo
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a PR with a clear description
+1. Fork the repo and create a feature branch.
+2. Make your changes. Setup and commands are in [AGENTS.md](AGENTS.md): `npm install`, `npm run dev`.
+3. Run `npm run build`, `npm test -- --run` and `npm run lint` and fix what they report.
+4. Submit a PR with a clear description of what changed and why.
+
+Note that the repository is source-visible under an all-rights-reserved [LICENSE](LICENSE). By opening a pull request you agree that the maintainer may use your contribution in the project.
 
 ## Code of Conduct
 
@@ -24,4 +25,4 @@ Please read and follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Questions?
 
-Open an issue — there are no dumb questions.
+Open an issue. There are no dumb questions.

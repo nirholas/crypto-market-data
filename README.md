@@ -1,5 +1,7 @@
 # Crypto Market Data
 
+Crypto Market Data is a free live dashboard that shows cryptocurrency prices, DeFi protocol TVL, yield pools and chain TVL from the public CoinGecko and DeFiLlama APIs, and it ships a Model Context Protocol (MCP) server that gives AI assistants the same data.
+
 <!-- three.ws:badges -->
 [![GitHub stars](https://img.shields.io/github/stars/nirholas/crypto-market-data?style=flat&logo=github)](https://github.com/nirholas/crypto-market-data/stargazers) [![Last commit](https://img.shields.io/github/last-commit/nirholas/crypto-market-data?style=flat)](https://github.com/nirholas/crypto-market-data/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/crypto-market-data/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/crypto-market-data/blob/HEAD/AGENTS.md)
 <!-- /three.ws:badges -->
@@ -7,49 +9,54 @@
 
 **Live dashboard: [https://crypto-market-data.modelcontextprotocol.name/](https://crypto-market-data.modelcontextprotocol.name/)**
 
-Live cryptocurrency and DeFi market dashboard with data from CoinGecko and DeFiLlama.
-
-Cryptocurrency prices and market data. That's it! With a basic UI. I originally built this within [Lyra Web3 Playground](https://github.com/nirholas/lyra-web3-playground) and I thought it might be helpful for those looking for something very simple, a good learning experience to build + deploy, or maybe you're like me and just enjoy building and sharing simple yet useful creations. Live data, hooked up to CoinGecko and Defillama.
+I originally built this within [Lyra Web3 Playground](https://github.com/nirholas/lyra-web3-playground) and pulled it out as something very simple: a good learning project to build and deploy, with live data from CoinGecko and DeFiLlama and no backend.
 
 ## Features
 
-- 🪙 **Cryptocurrencies** - Top coins by market cap with 7-day sparklines 
-- 🏦 **DeFi Protocols** - Protocol TVL rankings from DeFiLlama
-- 📈 **Yields** - DeFi yield farming opportunities
-- ⛓️ **Chains** - Blockchain TVL comparison
-- 🌙 **Dark Mode** - Toggle between light and dark themes
-- 📱 **Responsive** - Works on desktop and mobile
+- **Cryptocurrencies**: top coins by market cap with price, 24h change, market cap, 24h volume and 7-day sparklines, plus a global market stats bar (CoinGecko)
+- **DeFi Protocols**: protocol TVL rankings with category and 1-day and 7-day change (DeFiLlama)
+- **Yields**: DeFi yield farming pools with a stablecoin-only filter (DeFiLlama)
+- **Chains**: total value locked per blockchain (DeFiLlama)
+- **Responsive**: works on desktop and mobile
+- **No backend, no account, no API key**: the browser calls the public APIs directly and caches responses in memory (1 minute for CoinGecko, 5 minutes for DeFiLlama)
 
 ## Quick Start
 
+Requires Node.js 20.19 or newer (Vite 7).
+
 ```bash
-# Install dependencies
+git clone https://github.com/nirholas/crypto-market-data.git
+cd crypto-market-data
 npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
+npm run dev      # Vite dev server on http://localhost:3000
 ```
+
+Other commands: `npm run build` (type-check, then static build into `dist/`), `npm run lint`, `npm test -- --run`.
 
 ## Deploy
 
 The dashboard is a static Vite build hosted on Cloudflare Pages (project `crypto-market-data`) at [https://crypto-market-data.modelcontextprotocol.name](https://crypto-market-data.modelcontextprotocol.name/).
 
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds and deploys on every push to `main`. It needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets. To deploy by hand with those variables exported:
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds and deploys on every push to `main` when GitHub Actions is available. It needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets. To deploy by hand with those variables exported:
 
 ```bash
 npm ci && npm run build
 npx wrangler@4 pages deploy dist --project-name=crypto-market-data --branch=main
 ```
 
-`public/_headers` sets the security headers and long-lived caching for `/assets/*`. Cloudflare Pages serves `index.html` for unknown paths, so client-side routes work without a `404.html`. To host under a sub-path, set `BASE_PATH` (for example `BASE_PATH=/crypto-market-data/`) before building.
+What the build publishes, from `public/`:
+
+- `robots.txt` (search and AI crawlers allowed), `sitemap.xml`, `llms.txt`, `llms-full.txt` and `.well-known/security.txt` at the site root
+- `404.html`, a real not-found page. Cloudflare Pages only falls back to `index.html` for unknown paths when a build has no `404.html`, so `scripts/postbuild.mjs` also writes `dist/markets/index.html` for the one client-side route besides `/`
+- `_headers`, which sets the security headers and long-lived caching for `/assets/*`
+
+To host under a sub-path, set `BASE_PATH` (for example `BASE_PATH=/crypto-market-data/`) before building; the absolute URLs in `index.html` and `public/` then need to be changed to match.
 
 Verify:
 
 ```bash
 curl -sI https://crypto-market-data.modelcontextprotocol.name/ | head -1   # HTTP/2 200
+curl -sI https://crypto-market-data.modelcontextprotocol.name/llms.txt | grep -i content-type   # text/plain
 ```
 
 ## MCP Server
@@ -75,9 +82,17 @@ See [`mcp-server/README.md`](mcp-server/README.md) for the full tool list (11 to
 
 A React and Vite dashboard of live crypto prices, DeFi protocol TVL, yields and chain TVL, plus an MCP server (`@nirholas/crypto-market-data-mcp`) that gives AI assistants the same data.
 
+### Is it free?
+
+Yes. The dashboard and the MCP server are free to use, with no account and no payment. The source is public but not open source: see the license question below.
+
 ### Do I need an API key?
 
 No. The dashboard and the MCP server call the free public CoinGecko and DeFiLlama endpoints. Those endpoints are rate limited, so heavy use can return HTTP 429, which the MCP server reports as a tool error.
+
+### Why does the dashboard say "Failed to load market data"?
+
+Most often the free CoinGecko endpoint answered HTTP 429 (rate limit exceeded). Wait a minute and reload. Responses are cached in memory for 1 minute, so repeated clicks do not add requests.
 
 ### Which tools does the MCP server provide?
 
@@ -89,7 +104,7 @@ Any client that launches stdio servers, including Claude Code, Claude Desktop an
 
 ### What Node.js version is required?
 
-Node.js 18 or newer for the MCP server, which uses the built-in `fetch`.
+Node.js 18 or newer for the MCP server, which uses the built-in `fetch`. Node.js 20.19 or newer to build the dashboard (Vite 7).
 
 ### Where is the dashboard deployed?
 
@@ -123,7 +138,7 @@ Know someone who would use it? [Post on X](https://twitter.com/intent/tweet?text
 
 ## Built for AI agents too
 
-Coding agents and LLM tooling can read this repo directly: [AGENTS.md](./AGENTS.md), [llms.txt](./llms.txt), [llms-full.txt](./llms-full.txt). Point an agent at `https://github.com/nirholas/crypto-market-data` and it has the context it needs.
+Coding agents and LLM tooling can read this repo directly: [AGENTS.md](./AGENTS.md), [llms.txt](https://crypto-market-data.modelcontextprotocol.name/llms.txt), [llms-full.txt](https://crypto-market-data.modelcontextprotocol.name/llms-full.txt). Point an agent at `https://github.com/nirholas/crypto-market-data` and it has the context it needs.
 
 ## More from the same author
 

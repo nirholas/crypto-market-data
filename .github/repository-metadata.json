@@ -1,15 +1,18 @@
 {
     "name": "crypto-market-data",
-    "description": "Live cryptocurrency and DeFi market data. Simple, easy, straight to the point.  Market data from CoinGecko \u2022  Originally built within Lyra Web3 Playground https://github.com/nirholas/lyra-web3-playground - ",
+    "description": "Live cryptocurrency and DeFi market data dashboard (CoinGecko and DeFiLlama prices, TVL and yields) with a companion MCP server for Claude, Cursor and other AI assistants.",
     "version": "1.0.0",
     "publisher": "nirholas",
     "repository": "https://github.com/nirholas/crypto-market-data",
     "language": "TypeScript",
     "topics": [
         "crypto",
-        "nirholas",
-        "market",
-        "open-source",
-        "data"
+        "cryptocurrency",
+        "defi",
+        "coingecko",
+        "defillama",
+        "market-data",
+        "mcp-server",
+        "typescript"
     ]
 }

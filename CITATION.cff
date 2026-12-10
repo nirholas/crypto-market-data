@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use crypto-market-data, please cite it as below."
 type: software
 title: "crypto-market-data"
-abstract: "Live cryptocurrency and DeFi market data. Simple, easy, straight to the point.  Market data from CoinGecko •  Originally built within Lyra Web3 Playground https://github.com/nirholas/lyra-web3-playground - "
+abstract: "A free live dashboard of cryptocurrency prices, DeFi protocol TVL, yield pools and chain TVL from CoinGecko and DeFiLlama, with a companion Model Context Protocol server."
 authors:
   - alias: nirholas
     name: nirholas
