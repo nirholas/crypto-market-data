@@ -1,0 +1,43 @@
+# crypto-market-data
+
+> A free live dashboard of cryptocurrency prices, DeFi protocol TVL, yield pools and chain TVL from the public CoinGecko and DeFiLlama APIs, plus an MCP server that gives AI assistants the same data.
+
+The dashboard is a static React, Vite and Tailwind build on Cloudflare Pages with no backend, no account and no API key: the browser calls the public APIs and caches responses in memory (1 minute for CoinGecko, 5 minutes for DeFiLlama). The MCP server in `mcp-server/` is published on npm as `@nirholas/crypto-market-data-mcp`. Free public endpoints are rate limited, so heavy use can return HTTP 429. Source is public; the license is all rights reserved.
+
+## Use it
+
+- Live dashboard: https://crypto-market-data.modelcontextprotocol.name/
+- Site index for LLMs: https://crypto-market-data.modelcontextprotocol.name/llms.txt (full text: /llms-full.txt)
+
+## For AI agents
+
+- MCP server (stdio, Node.js 18+): npx -y @nirholas/crypto-market-data-mcp
+  Tools: get_crypto_price, get_top_coins, get_coin_details, get_ohlcv, get_trending, search_coins, get_defi_protocols, get_protocol_tvl, get_chains_tvl, get_defi_yields, get_stablecoins
+- Claude Code: claude mcp add crypto-market-data -- npx -y @nirholas/crypto-market-data-mcp
+- MCP Registry: io.github.nirholas/crypto-market-data
+- Claude Code plugin marketplace: `.claude-plugin/marketplace.json` (plugin `crypto-market-data`, skill `market-data-mcp`)
+
+## Docs
+
+- [README](https://github.com/nirholas/crypto-market-data/blob/HEAD/README.md): features, setup, deploy and FAQ
+- [Features](https://github.com/nirholas/crypto-market-data/blob/HEAD/README.md#features)
+- [Quick Start](https://github.com/nirholas/crypto-market-data/blob/HEAD/README.md#quick-start)
+- [Deploy](https://github.com/nirholas/crypto-market-data/blob/HEAD/README.md#deploy)
+- [MCP Server](https://github.com/nirholas/crypto-market-data/blob/HEAD/README.md#mcp-server)
+- [Data Sources](https://github.com/nirholas/crypto-market-data/blob/HEAD/README.md#data-sources)
+- [FAQ](https://github.com/nirholas/crypto-market-data/blob/HEAD/README.md#faq)
+- [MCP server README](https://github.com/nirholas/crypto-market-data/blob/HEAD/mcp-server/README.md): tool arguments, client configuration, build from source
+- [MCP skill](https://github.com/nirholas/crypto-market-data/blob/HEAD/plugins/crypto-market-data/skills/market-data-mcp/SKILL.md): how an agent uses the MCP server
+- [AGENTS.md](https://github.com/nirholas/crypto-market-data/blob/HEAD/AGENTS.md): guidance for coding agents
+- [Full text for LLMs](https://crypto-market-data.modelcontextprotocol.name/llms-full.txt): the same facts with the tool list and FAQ inline
+
+## Project
+
+- [Source](https://github.com/nirholas/crypto-market-data)
+- [Issues](https://github.com/nirholas/crypto-market-data/issues)
+- [Discussions](https://github.com/nirholas/crypto-market-data/discussions)
+- [Homepage](https://crypto-market-data.modelcontextprotocol.name/)
+- [npm package](https://www.npmjs.com/package/@nirholas/crypto-market-data-mcp)
+- [Lyra Web3 Playground](https://github.com/nirholas/lyra-web3-playground): where the dashboard was first built
+- [three.ws](https://three.ws): the platform for 3D AI agents by the same author
+- [All repositories by nirholas](https://github.com/nirholas/nirholas#readme)
