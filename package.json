@@ -28,7 +28,7 @@
     "@supabase/supabase-js": "^2.120.0",
     "clsx": "^2.0.0",
     "ethers": "^6.9.0",
-    "lucide-react": "^0.294.0",
+    "lucide-react": "^1.93.0",
     "react": "^19.3.1",
     "react-dom": "^18.2.0",
     "react-live": "^4.1.8",
