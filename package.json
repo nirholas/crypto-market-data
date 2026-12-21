@@ -31,7 +31,7 @@
     "lucide-react": "^0.294.0",
     "react": "^19.3.1",
     "react-dom": "^18.2.0",
-    "react-live": "^4.1.8",
+    "react-live": "^5.0.1",
     "react-router-dom": "^7.18.7",
     "tailwind-merge": "^3.7.3",
     "viem": "^2.58.13",
